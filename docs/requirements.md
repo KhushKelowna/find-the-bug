@@ -39,8 +39,8 @@ What the game does, with an ID for each requirement. Tests name the IDs they cov
 ## REQ-SCORE: points
 
 - **REQ-SCORE-001** A find is worth 100 points plus 10 for each full second left, 1,000 at most.
-- **REQ-SCORE-002** A correct report before the bug has shown itself is a lucky guess and worth half.
-- **REQ-SCORE-003** Without the clock a find is worth 100, minus 20 for each wrong report, never less than 20 (before halving).
+- **REQ-SCORE-002** A correct report before the bug has shown itself is a lucky guess, worth 50 points, or 10 without the clock. Guessing through the rules never beats testing.
+- **REQ-SCORE-003** Without the clock a find is worth 100, minus 20 for each wrong report, never less than 20.
 - **REQ-SCORE-004** A miss is worth nothing.
 
 ## REQ-SHARE: sharing

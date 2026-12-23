@@ -66,8 +66,11 @@ describe("REQ-SCORE: points", () => {
     expect(roundPoints({ secondsLeft: -3, wrong: 0, shown: true })).toBe(100);
   });
 
-  it("REQ-SCORE-002: halves a report made before the bug showed itself", () => {
-    expect(roundPoints({ secondsLeft: 90, wrong: 0, shown: false })).toBe(500);
+  it("REQ-SCORE-002: pays little for a report made before the bug showed itself", () => {
+    expect(roundPoints({ secondsLeft: 90, wrong: 0, shown: false })).toBe(50);
+    expect(roundPoints({ secondsLeft: null, wrong: 0, shown: false })).toBe(10);
+    // The slowest honest find still beats the fastest guess.
+    expect(roundPoints({ secondsLeft: 0, wrong: 4, shown: true })).toBeGreaterThan(50);
   });
 
   it("REQ-SCORE-003: without the clock, wrong reports cost points", () => {

@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "monkey": "tsx scripts/monkey.ts"
+    "monkey": "tsx scripts/monkey.ts",
+    "share-image": "tsx scripts/share-image.ts"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
