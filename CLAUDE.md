@@ -6,7 +6,7 @@ rule is broken, and the player has 90 seconds to find out which.
 ## Source of truth
 
 - `docs/requirements.md` holds the requirements. Update it first when behaviour changes, and
-  reference the IDs in test names, e.g. `it("REQ-SCORE-002: halves a lucky guess")`.
+  reference the IDs in test names, e.g. `it("REQ-SCORE-002: pays little for a lucky guess")`.
 - Each app's rules and planted bugs live in its model in `src/lib/apps/`. The page shows the rules
   word for word.
 

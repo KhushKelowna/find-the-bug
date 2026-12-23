@@ -6,6 +6,8 @@ export const ROUNDS = 5;
 export const SECONDS = 90;
 export const WRONG_COSTS = 10;
 export const MAX_ROUND_POINTS = 1000;
+/** Low and flat, so that guessing quickly through the rules never beats testing. */
+export const LUCKY_POINTS = 50;
 
 export interface Round {
   model: AnyModel;
@@ -46,13 +48,11 @@ export function parseCode(text: string): string | null {
   return code.length === 5 && [...code].every((c) => LETTERS.includes(c)) ? code : null;
 }
 
-/** 100 for the find plus 10 for each second left. A find without evidence is worth half. */
+/** 100 for the find plus 10 for each second left. A find without evidence is worth little. */
 export function roundPoints(found: { secondsLeft: number | null; wrong: number; shown: boolean }): number {
-  const full =
-    found.secondsLeft === null
-      ? Math.max(20, 100 - 20 * found.wrong)
-      : 100 + 10 * Math.min(SECONDS, Math.max(0, Math.floor(found.secondsLeft)));
-  return found.shown ? full : Math.floor(full / 2);
+  if (!found.shown) return found.secondsLeft === null ? 10 : LUCKY_POINTS;
+  if (found.secondsLeft === null) return Math.max(20, 100 - 20 * found.wrong);
+  return 100 + 10 * Math.min(SECONDS, Math.max(0, Math.floor(found.secondsLeft)));
 }
 
 export function totalPoints(results: readonly RoundResult[]): number {

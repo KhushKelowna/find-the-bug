@@ -1,0 +1,406 @@
+/* Each mini app has its own colour. White text on it passes 4.5:1. */
+.mini-coffee {
+  --app: #7a3e12;
+}
+.mini-seats {
+  --app: #8f1a3a;
+}
+.mini-thermostat {
+  --app: #a83a08;
+}
+.mini-tip {
+  --app: #14654a;
+}
+.mini-vending {
+  --app: #2340a8;
+}
+.mini-scores {
+  --app: #45227f;
+}
+.mini-hotel {
+  --app: #17506e;
+}
+.mini-signup {
+  --app: #872777;
+}
+
+.mini {
+  --soft: color-mix(in srgb, var(--app) 12%, var(--card));
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.m-btn {
+  font: 600 1rem/1.2 var(--body);
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--soft);
+  color: color-mix(in srgb, var(--app) 80%, #000);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.m-btn:hover {
+  background: color-mix(in srgb, var(--app) 22%, var(--card));
+}
+
+.m-btn:active {
+  transform: translateY(1px);
+}
+
+.m-btn[aria-pressed="true"],
+.m-primary {
+  background: var(--app);
+  color: #fff;
+}
+
+.m-btn[aria-pressed="true"]:hover,
+.m-primary:hover {
+  background: color-mix(in srgb, var(--app) 85%, #000);
+}
+
+.m-btn[aria-disabled="true"] {
+  background: #e9ecdf;
+  color: #6b7462;
+}
+
+.m-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.m-center {
+  justify-content: center;
+}
+
+.m-spread {
+  justify-content: space-between;
+}
+
+.m-fill > * {
+  flex: 1;
+}
+
+.m-grow {
+  flex: 1;
+}
+
+.m-dim {
+  color: #566049;
+}
+
+.m-menu {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.m-menu li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.m-qty {
+  min-width: 2.2ch;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-big {
+  font: 800 3.25rem/1 var(--display);
+  font-stretch: 85%;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-big-s {
+  font-size: 1.9rem;
+}
+
+.m-lines {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.2rem 0;
+}
+
+.m-lines dd {
+  margin: 0;
+  text-align: right;
+}
+
+.m-lines-total div:last-child {
+  margin-top: 0.25rem;
+  padding-top: 0.45rem;
+  border-top: 2px solid var(--app);
+  font-weight: 700;
+  font-size: 1.1875rem;
+}
+
+.m-note {
+  min-height: 1.5rem;
+  color: color-mix(in srgb, var(--app) 85%, #000);
+}
+
+/* Seats */
+
+.m-stage {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #566049;
+  border-top: 5px solid var(--app);
+  border-radius: 50% / 14px 14px 0 0;
+  padding-top: 0.3rem;
+}
+
+.m-seats {
+  display: grid;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.m-seat-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 2.8rem));
+  gap: 0.35rem;
+}
+
+.m-seat {
+  min-width: 0;
+  padding: 0;
+  border-radius: 0.6rem 0.6rem 0.25rem 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.m-seat-picked,
+.m-seat-picked:hover {
+  background: var(--app);
+  color: #fff;
+}
+
+/* Thermostat */
+
+.m-dial {
+  position: relative;
+  width: min(100%, 15rem);
+  margin: 0 auto -2.6rem;
+}
+
+.m-dial svg {
+  display: block;
+}
+
+.m-dial-track {
+  fill: none;
+  stroke: #dfe4d2;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.m-dial-heating .m-dial-track {
+  stroke: #ff8a4f;
+}
+
+.m-dial-cooling .m-dial-track {
+  stroke: #79bdf2;
+}
+
+.m-dial-needle {
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.m-dial-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  line-height: 1.3;
+}
+
+.m-round {
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  font-size: 1.6rem;
+}
+
+/* Vending machine */
+
+.m-snacks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.m-snack {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.6rem 0.25rem;
+}
+
+.m-snack svg {
+  width: 2.75rem;
+  fill: #ffd23f;
+  stroke: var(--app);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.m-snack[aria-disabled="true"] svg {
+  fill: none;
+  stroke: #6b7462;
+}
+
+.m-snack[aria-disabled="true"] .m-dim {
+  color: inherit;
+}
+
+.m-lcd {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.5rem;
+  background: #0d1736;
+  color: #a9f0c8;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-tray {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.3rem 0.3rem 0.8rem 0.8rem;
+  background: var(--soft);
+}
+
+/* Leaderboard */
+
+.m-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-table th,
+.m-table td {
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+}
+
+.m-table th {
+  padding-left: 0;
+}
+
+.m-table th:first-child {
+  padding-left: 0.5rem;
+  width: 4.5rem;
+}
+
+.m-table th .m-btn {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.m-table td {
+  border-bottom: 1px solid #14200f22;
+}
+
+/* Calendar */
+
+.m-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  text-align: center;
+  font-size: 0.9375rem;
+}
+
+.m-day {
+  min-width: 0;
+  padding: 0;
+}
+
+.m-day-booked,
+.m-btn.m-day-booked:hover {
+  background: repeating-linear-gradient(-45deg, #d9ddcd 0 4px, #eef1e4 4px 8px);
+}
+
+.m-day-inside,
+.m-day-inside:hover {
+  background: color-mix(in srgb, var(--app) 30%, var(--card));
+}
+
+.m-day-edge,
+.m-day-edge:hover {
+  background: var(--app);
+  color: #fff;
+}
+
+.m-key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.m-key .m-day-booked {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 0.25rem;
+}
+
+/* Fields */
+
+.m-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.m-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.m-input {
+  width: 100%;
+  font: 400 1.0625rem/1.2 var(--body);
+  color: inherit;
+  background: #fff;
+  border: 2px solid color-mix(in srgb, var(--app) 60%, #fff);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.7rem;
+}
+
+.m-input-bad {
+  border-color: var(--red);
+}
+
+.m-error {
+  min-height: 1.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.4rem;
+  color: #a02407;
+}
+
+.m-welcome {
+  font-weight: 700;
+}

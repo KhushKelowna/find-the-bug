@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find the Bug</title>
+    <meta name="description" content="Eight tiny apps. Each one breaks one of its own rules. Can you catch it in 90 seconds?" />
+    <!-- REQ-PROG-004: nothing may load from, or be sent to, another host. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#c4e36b" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Find the Bug" />
+    <meta property="og:description" content="Eight tiny apps. Each one breaks one of its own rules. Can you catch it in 90 seconds?" />
+    <meta property="og:url" content="https://khushkelowna.github.io/find-the-bug/" />
+    <meta property="og:image" content="https://khushkelowna.github.io/find-the-bug/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Find the Bug: a drawer of colourful beetles" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Find the Bug needs JavaScript to run its mini apps.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
